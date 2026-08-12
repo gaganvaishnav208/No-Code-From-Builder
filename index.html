@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FormCraft - No Code Form Builder</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>✦</span> FormCraft
+        </div>
+
+        <nav>
+
+            <button class="nav-btn active" onclick="showPage('builder')">
+                ▣ Form Builder
+            </button>
+
+            <button class="nav-btn" onclick="showPage('forms')">
+                ☷ My Forms
+            </button>
+
+            <button class="nav-btn" onclick="showPage('responses')">
+                ▤ Responses
+            </button>
+
+        </nav>
+
+        <div class="sidebar-info">
+            <h4>No-Code Builder</h4>
+
+            <p>
+                Create and customize forms without writing code.
+            </p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div>
+                <small>NO-CODE FORM BUILDER</small>
+
+                <h1 id="pageTitle">
+                    Create your form
+                </h1>
+            </div>
+
+            <div class="top-buttons">
+
+                <button class="btn preview-btn" onclick="openPreview()">
+                    Preview
+                </button>
+
+                <button class="btn save-btn" onclick="saveForm()">
+                    Save Form
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- BUILDER PAGE -->
+        <section id="builderPage" class="page active">
+
+            <div class="workspace">
+
+
+                <!-- LEFT PANEL -->
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <h3>Field Types</h3>
+                        <span>Click to add</span>
+                    </div>
+
+
+                    <div class="field-buttons">
+
+                        <button onclick="addField('text')">
+                            Aa
+                            <span>Text</span>
+                        </button>
+
+                        <button onclick="addField('email')">
+                            @
+                            <span>Email</span>
+                        </button>
+
+                        <button onclick="addField('number')">
+                            #
+                            <span>Number</span>
+                        </button>
+
+                        <button onclick="addField('dropdown')">
+                            ↓
+                            <span>Dropdown</span>
+                        </button>
+
+                        <button onclick="addField('checkbox')">
+                            ☑
+                            <span>Checkbox</span>
+                        </button>
+
+                        <button onclick="addField('radio')">
+                            ◉
+                            <span>Radio</span>
+                        </button>
+
+                        <button onclick="addField('textarea')">
+                            ☷
+                            <span>Long Text</span>
+                        </button>
+
+                        <button onclick="addField('date')">
+                            ◷
+                            <span>Date</span>
+                        </button>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <h3>Form Settings</h3>
+
+                    <label>
+                        Form Title
+
+                        <input
+                            type="text"
+                            id="formTitle"
+                            value="Customer Feedback Form"
+                            oninput="renderForm()"
+                        >
+
+                    </label>
+
+
+                    <label>
+                        Description
+
+                        <textarea
+                            id="formDescription"
+                            oninput="renderForm()"
+                        >We'd love to hear what you think. It only takes a minute.</textarea>
+
+                    </label>
+
+                </div>
+
+
+
+                <!-- CENTER CANVAS -->
+                <div class="canvas-area">
+
+                    <div class="canvas-header">
+
+                        <span>Live Form Preview</span>
+
+                        <div>
+
+                            <button onclick="setDesktop()">
+                                Desktop
+                            </button>
+
+                            <button onclick="setMobile()">
+                                Mobile
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="formCanvas" class="form-canvas">
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- RIGHT PANEL -->
+                <div class="panel">
+
+                    <h3>Design</h3>
+
+
+                    <label>
+                        Accent Color
+
+                        <input
+                            type="color"
+                            id="accentColor"
+                            value="#635bff"
+                            onchange="renderForm()"
+                        >
+
+                    </label>
+
+
+                    <label>
+                        Font
+
+                        <select id="fontSelect" onchange="renderForm()">
+
+                            <option>Arial</option>
+
+                            <option>Verdana</option>
+
+                            <option>Georgia</option>
+
+                            <option>Tahoma</option>
+
+                        </select>
+
+                    </label>
+
+
+                    <label>
+                        Alignment
+
+                        <select id="alignment" onchange="renderForm()">
+
+                            <option value="left">
+                                Left
+                            </option>
+
+                            <option value="center">
+                                Center
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <label>
+                        Button Text
+
+                        <input
+                            type="text"
+                            id="buttonText"
+                            value="Submit Response"
+                            oninput="renderForm()"
+                        >
+
+                    </label>
+
+
+                    <div class="tip">
+
+                        💡 Tip
+
+                        <p>
+                            Click any field in the form to edit it.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FORMS PAGE -->
+        <section id="formsPage" class="page">
+
+            <div class="content-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>My Forms</h2>
+
+                        <p>
+                            Manage your saved forms.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="btn save-btn"
+                        onclick="newForm()"
+                    >
+                        + New Form
+                    </button>
+
+                </div>
+
+
+                <div id="formsList"></div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- RESPONSES PAGE -->
+        <section id="responsesPage" class="page">
+
+            <div class="content-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>Responses</h2>
+
+                        <p>
+                            View collected responses.
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="btn preview-btn"
+                        onclick="downloadCSV()"
+                    >
+                        Download CSV
+                    </button>
+
+                </div>
+
+
+                <div id="responsesList"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- EDIT FIELD MODAL -->
+
+<div id="editModal" class="modal">
+
+    <div class="modal-box">
+
+        <h2>Edit Field</h2>
+
+
+        <label>
+            Field Label
+
+            <input
+                type="text"
+                id="editLabel"
+            >
+
+        </label>
+
+
+        <label>
+            Placeholder
+
+            <input
+                type="text"
+                id="editPlaceholder"
+            >
+
+        </label>
+
+
+        <label id="optionsBox">
+
+            Options
+
+            <textarea
+                id="editOptions"
+                placeholder="Option 1
+Option 2
+Option 3"
+            ></textarea>
+
+        </label>
+
+
+        <label class="required">
+
+            <input
+                type="checkbox"
+                id="editRequired"
+            >
+
+            Required Field
+
+        </label>
+
+
+        <div class="modal-buttons">
+
+            <button
+                class="btn preview-btn"
+                onclick="closeModal()"
+            >
+                Cancel
+            </button>
+
+            <button
+                class="btn save-btn"
+                onclick="updateField()"
+            >
+                Apply
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- PREVIEW MODAL -->
+
+<div id="previewModal" class="modal">
+
+    <div class="modal-box preview-box">
+
+        <div class="modal-header">
+
+            <h2 id="previewTitle">
+                Form Preview
+            </h2>
+
+            <button onclick="closePreview()">
+                ✕
+            </button>
+
+        </div>
+
+
+        <div id="previewForm"></div>
+
+    </div>
+
+</div>
+
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
